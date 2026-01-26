@@ -57,11 +57,13 @@ transform = transforms.Compose([
     transforms.ToTensor()
 ])
 
-data = pd.read_csv("memes.csv")
+data = pd.read_csv("C:/Users/91829/Desktop/PROJECT/memes.csv")
 train_data, test_data = train_test_split(data, test_size=0.3, random_state=42)
 
-train_dataset = MemeDataset(train_data, img_dir="memes", transform=transform)
-test_dataset = MemeDataset(test_data, img_dir="memes", transform=transform)
+IMG_DIR = "C:/Users/91829/Desktop/PROJECT/memes"
+
+train_dataset = MemeDataset(train_data, img_dir=IMG_DIR, transform=transform)
+test_dataset  = MemeDataset(test_data,  img_dir=IMG_DIR, transform=transform)
 
 train_loader = DataLoader(train_dataset, batch_size=16, shuffle=True)
 test_loader = DataLoader(test_dataset, batch_size=16, shuffle=False)
